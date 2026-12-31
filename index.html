@@ -258,8 +258,15 @@ async function backup(){try{
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }catch(e){if(e&&e.name==='AbortError')return;dlg.close();toast('백업 파일을 만들지 못했어요. 다시 눌러 주세요.')}}
 async function restore(f){let b;try{b=JSON.parse(await f.text());if(b.app!=='hanja-note'||!b.docs)throw 0}catch(e){dlg.close();return toast('한자 노트 백업 파일이 아니에요. 다른 파일을 골라 주세요.')}
+  return putBack(b)}
+async function putBack(b){
   try{for(const id in b.docs){const x=b.docs[id];if(!/^[a-z0-9-]{1,40}$/.test(id)||!x||!x.v||!x.t)continue;const o=await tx('readonly',s=>s.get(id)),a=merge(merge(o?JSON.parse(o.j):{v:{},t:{}},docs[id]||{v:{},t:{}}),x);await tx('readwrite',s=>s.put({j:JSON.stringify(a)},id));if(docs[id]){merge(docs[id],a);mirror(docs[id])}else try{localStorage.removeItem('hn:'+id)}catch(e){}}
     location.reload()}catch(e){dlg.close();toast('백업을 다 불러오지 못했어요. 다시 해 주세요.')}}
+/* 예전 주소에서 글씨를 담아 넘어온 링크(#m=...) */
+(async()=>{const m=location.hash.match(/^#m=([\w-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname);
+  let b;try{const u=Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));b=JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());if(b.app!=='hanja-note'||!b.docs)throw 0}catch(e){return toast('넘겨받은 글씨를 읽지 못했어요. 예전 주소에서 파일로 저장해 불러와 주세요.')}
+  dlg.innerHTML='<h2>예전 글씨 가져오기</h2><p style="margin:12px 0 18px">예전 주소에서 쓴 글씨를 이 노트에 넣을까요? 여기 이미 쓴 글씨는 그대로 남아요.</p><div class="row"><button class="b r" id="mY">가져오기</button><button class="b" data-a="x">가져오지 않기</button></div>';
+  dlg.showModal();$('#mY').onclick=()=>putBack(b)})();
 document.addEventListener('change',e=>{if(e.target.id==='rf'&&e.target.files[0])restore(e.target.files[0])});
 /* ---------- 획 압축 ---------- */
 const AB=(()=>{let s='';for(let i=35;i<127;i++)if(i!==92&&i!==59)s+=String.fromCharCode(i);return s})(),AI={};[...AB].forEach((c,i)=>AI[c]=i);
