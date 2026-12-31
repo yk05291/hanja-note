@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>한자 노트</title>
-<meta name="description" content="JLPT N5부터 N1까지 일본어 한자를 손으로 쓰며 익히는 노트. 읽고 쓰기, 장문, 단어 테스트, 한자장, 한자 연습.">
+<meta name="description" content="JLPT N5부터 N1까지 일본어 한자를 손으로 쓰며 익히는 노트. 장문, 단어 테스트, 한자장, 한자 연습.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="한자 노트">
 <meta name="mobile-web-app-capable" content="yes">
@@ -94,10 +94,7 @@ h1,p,dl,dd,ol{margin:0}
 .pen .z{touch-action:pan-y}
 .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sp{flex:1}
-/* read */
-.read{min-height:calc(100vh - 230px);display:flex;flex-direction:column;gap:2px}
-.read header{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--sub)}
-.read header b{color:var(--ink);font-size:18px;font-weight:700}
+
 .lines{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .ln p{padding-top:26px;font-size:min(45px,4.82cqw);line-height:1.25;white-space:nowrap}
 .ln button{position:relative;border:0;padding:0;background:none;border-radius:6px;font-weight:500;touch-action:manipulation}
@@ -198,7 +195,7 @@ dd{font-weight:700;word-break:keep-all}
 <header id="top"><div class="g"><button class="i" data-n="home" aria-label="내 노트로 가기" title="내 노트로 가기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5L7.500 12l7 7"/></svg></button><button class="i" data-a="side" aria-label="쪽 목록 열고 닫기" title="쪽 목록"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button></div>
 <div id="pgn"></div>
 <div class="g e"><p id="stat" role="status"></p><button class="i" data-a="undo" aria-label="되돌리기" title="되돌리기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5L4.5 9l4 4M4.5 9H14a5 5 0 010 10H9"/></svg></button><button class="i" data-a="redo" aria-label="다시 하기" title="다시 하기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 5l4 4-4 4M19.5 9H10a5 5 0 000 10h5"/></svg></button><button class="i" data-a="plus" aria-label="새 장 넣기" title="새 장 넣기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="i" data-a="set" aria-label="설정" title="설정"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.500" cy="12" r="1.800"/><circle cx="12" cy="12" r="1.800"/><circle cx="18.500" cy="12" r="1.800"/></svg></button></div></header>
-<nav id="tabs" aria-label="화면"><button data-n="read">읽고 쓰기</button><button data-n="long">장문</button><button data-n="test">단어 테스트</button><button data-n="book">한자장</button><button data-n="write">한자 연습</button></nav>
+<nav id="tabs" aria-label="화면"><button data-n="long">장문</button><button data-n="test">단어 테스트</button><button data-n="book">한자장</button><button data-n="write">한자 연습</button></nav>
 <div id="bar"><div id="act"></div><div id="pens"><button class="i" data-a="pen" aria-label="펜" title="펜"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a1.7 1.7 0 012.4 0l1 1a1.7 1.7 0 010 2.4L8.6 18.8zM14.5 6.2l3.3 3.3"/></svg></button><button class="i" data-a="era" aria-label="지우개" title="지우개"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19l-4.6-4.6a1.6 1.6 0 010-2.3l7.6-7.6a1.6 1.6 0 012.3 0l5.2 5.2a1.6 1.6 0 010 2.3L12.500 19zM8.200 8.300l7.500 7.500M8 19h12"/></svg></button><button class="i" data-a="clear" aria-label="모두 지우기" title="모두 지우기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 4h4M7 7l.8 13h8.400L17 7M10.300 10.500v6M13.700 10.500v6"/></svg></button></div><div id="ink"><span id="cols"></span><hr><span id="wids"></span></div></div>
 <div id="work"><aside id="side" aria-label="목록"></aside><main id="main"></main></div>
 </div>
@@ -371,16 +368,8 @@ for(const id of['res','marks']){const d=doc(id),mv=()=>{for(const k in d.v){cons
   if(id==='res'){if(!RES.get(k))RES.set(k,v)}else{const g=k.startsWith('g:'),i=k.indexOf(':'),t=doc('m-'+(g?k.slice(2):k.slice(0,i))),n=g?'g':k.slice(i+1);if(!t.v[n])put(t,n,v)}
   put(d,k,'')}};d.cbs.push(mv);mv()}
 const st=(k,d)=>S.v[k]||d,ss=(k,v)=>put(S,k,String(v));
-/* ---------- 읽고 쓰기 ---------- */
 let shown=new Set,all=false,ko=false;
-const cur=()=>D.texts.find(t=>t.id===st('text','51'))||D.texts[0];
-function read(){
-  const t=cur(),i=D.texts.indexOf(t),same=D.texts.filter(x=>x.l===t.l),ks=t.k.split(/(?<=[.?!])\s+/),per=ks.length===t.s.length;
-  ract();pgn(`N${t.l} ${esc(t.t)}<small>${same.indexOf(t)+1} / ${same.length}</small>`,'이전 글','rprev',i>0,'다음 글','next',i<D.texts.length-1);
-  main.innerHTML=`<div class="paper"><div class="read"><header><span>N${t.l}</span><b>${esc(t.t)}</b></header><div class="sheet lines">${t.s.map((s,n)=>`<div class="ln"><p lang="ja">${parts(s).map((x,m)=>typeof x==='string'?`<span>${esc(x)}</span>`:`<button data-w="${n}-${m}" aria-pressed="false">${esc(x[0])}<span class="rb" hidden>${esc(x[1])}</span></button>`).join('')}</p><div class="z" data-k="${n}" data-w="934" role="img" aria-label="읽는 법을 쓰는 줄"></div>${per?`<p class="ko" style="padding-top:3px;font-size:15px;white-space:normal" hidden>${esc(ks[n])}</p>`:''}</div>`).join('')}${per?'':`<p class="ko" hidden>${esc(t.k)}</p>`}</div></div></div>`;
-  const d=doc('read-'+t.id);sheet=new Sheet($('.sheet'),()=>d,{bottom:true,wrote:()=>ss('rd-'+t.id,1)});rub()}
 function rub(){$$('button[data-w]').forEach(b=>{const on=all||shown.has(b.dataset.w);b.setAttribute('aria-pressed',on);$('.rb',b).hidden=!on});$$('.ko').forEach(e=>e.hidden=!ko)}
-function go(id){ss('text',id);shown.clear();all=ko=false;show('read')}
 const ract=()=>act([['ans',all?'정답 가리기':'정답 보기','r'],['ko',ko?'뜻 가리기':'뜻 보기']]);
 /* ---------- 장문 ---------- */
 const curL=()=>D.long.find(t=>t.id===st('lt','51'))||D.long[0];
@@ -444,11 +433,11 @@ async function book(){
 function det(c){const s=kst(c),w=(byK[c]||[]).slice(0,8);$('.dt').innerHTML=`<p class="big" lang="ja">${c}</p>${info(c)}<p style="margin-top:8px;color:${s==='x'?'var(--red)':'var(--sub)'};font-size:14px">${s==='x'?'더 연습할 한자예요.':s==='o'?'테스트에서 맞았어요.':'아직 테스트하지 않았어요.'}</p><button class="b r" data-pr="${c}" style="width:100%;margin-top:10px">이 한자 연습하기</button>${w.length?`<ul>${w.map(q=>`<li><span lang="ja">${esc(q[1])}</span> <span lang="ja" style="font-size:14px;color:var(--red)">${esc(q[0])}</span><br>${esc(q[2])}</li>`).join('')}</ul>`:''}`}
 /* ---------- 한자 연습 ---------- */
 const stroke=(ps,o)=>`<svg viewBox="0 0 109 109" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">${ps.map((p,i)=>`<path d="${p}" stroke="${o?o:i===ps.length-1?'#bd2a10':'#191e27'}"/>`).join('')}</g></svg>`;
-const srcs=()=>({t:[...new Set(cur().s.map(s=>parts(s).filter(x=>typeof x!=='string').map(x=>x[0]).join('')).join('').match(kj))],x:LV.flatMap(l=>[...D.kl[l]]).filter(c=>kst(c)==='x'),l:[...D.kl[+st('bl','5')]]});
+const srcs=()=>({t:[...new Set(curL().s.map(s=>parts(s).filter(x=>typeof x!=='string').map(x=>x[0]).join('')).join('').match(kj))].filter(c=>KL[c]),x:LV.flatMap(l=>[...D.kl[l]]).filter(c=>kst(c)==='x'),l:[...D.kl[+st('bl','5')]]});
 async function write(){
   const s=st('ps','t'),A=srcs(),cs=A[s];act([]);sheet=null;
   let c=st('pc');if(!cs.includes(c))c=cs[0];const ci=cs.indexOf(c),bl=+st('bl','5');const nm=s==='t'?'이 글의 한자':s==='x'?'틀린 한자':'N'+bl+' 한자';pgn(c?`${nm} ${c}<small>${ci+1} / ${cs.length}</small>`:nm,'이전 한자','kprev',ci>0||s==='l'&&bl<5,'다음 한자','knext',!!c&&(ci<cs.length-1||s==='l'&&bl>1));
-  const head=`<div class="paper"><div class="row bar"><h1 style="font-size:20px">${s==='t'?esc(cur().t)+' 한자':s==='x'?'틀린 한자':'N'+bl+' 한자'}</h1><span class="sp"></span><span class="row" id="pg"></span></div>`;
+  const head=`<div class="paper"><div class="row bar"><h1 style="font-size:20px">${s==='t'?esc(curL().t)+' 한자':s==='x'?'틀린 한자':'N'+bl+' 한자'}</h1><span class="sp"></span><span class="row" id="pg"></span></div>`;
   if(!c){main.innerHTML=head+'<p class="empty">틀린 한자가 없어요. 단어 테스트에서 ✕로 바꾼 단어의 한자가 여기에 모여요.</p>';return}
   main.innerHTML=head+'<p class="empty">한자를 불러오고 있어요.</p>';
   try{await needK(c)}catch(e){if(scr==='write')main.innerHTML=head+'<p class="empty">한자를 불러오지 못했어요. <button class="b" data-n="write">다시 불러오기</button></p>';return}
@@ -470,32 +459,30 @@ const near=()=>{if(innerWidth<=1000)sopen=false};
 function side(keep){const e=$('#side'),on=sopen&&scr!=='book'&&scr!=='home';e.hidden=!on;$('[data-a=side]').setAttribute('aria-pressed',on);if(!on)return;
   const lv=(a,c)=>`<div class="lv">${LV.map(n=>`<button data-${a}="${n}" aria-pressed="${n===c}">N${n}</button>`).join('')}</div>`,it=(a,t,n,dn,cu)=>`<button class="it ${dn?'dn':''}" ${a} aria-current="${!!cu}">${t}<small>${n}</small></button>`,top=e.scrollTop;
   if(scr==='long')e.innerHTML=lv('ll',slv)+`<div class="ths">${D.long.filter(t=>t.l===slv).map((t,i)=>`<button class="th ${st('ld-'+t.id)?'dn':''}" data-lt="${t.id}" aria-current="${t===curL()}"><span class="pp" lang="ja" aria-hidden="true">${t.s.map(x=>`<i>${esc(parts(x).map(y=>typeof y==='string'?y:y[0]).join('').slice(0,20))}</i>`).join('')}</span>${i+1}. ${esc(t.t)}${st('ld-'+t.id)?'<small>써 본 글</small>':''}</button>`).join('')}</div>`;
-  if(scr==='read')e.innerHTML=lv('ll',slv)+`<div class="ths">${D.texts.filter(t=>t.l===slv).map((t,i)=>`<button class="th ${st('rd-'+t.id)?'dn':''}" data-t="${t.id}" aria-current="${t===cur()}"><span class="pp" lang="ja" aria-hidden="true">${t.s.map(x=>`<i>${esc(parts(x).map(y=>typeof y==='string'?y:y[0]).join(''))}</i>`).join('')}</span>${i+1}. ${esc(t.t)}${st('rd-'+t.id)?'<small>써 본 글</small>':''}</button>`).join('')}</div>`;
   if(scr==='test')e.innerHTML=it('data-ts="w"','틀린 단어',`<span id="wn">${RES.x(tm()).length}</span>개`,0,ts()==='w')+lv('ll',slv)+`<div class="ths">${D.words[slv].map((w,i)=>{const d=st(`td-${slv}${i}-${tm()}`);return`<button class="th ${d?'dn':''}" data-sh="${slv}-${i}" aria-current="${ts()===''+i&&tl()===slv}"><span class="pp pt" aria-hidden="true"></span>${i+1}장<small>${w.length}문제${d?', 끝냄':''}</small></button>`}).join('')}</div>`;
   if(scr==='write'){const s=st('ps','t'),A=srcs();e.innerHTML=it('data-ps="t"','이 글의 한자',A.t.length+'자',0,s==='t')+it('data-ps="x"','틀린 한자',A.x.length+'자',0,s==='x')+lv('kl',s==='l'?+st('bl','5'):0)+`<div class="kk">${A[s].map(c=>`<button lang="ja" data-pc="${c}" aria-pressed="${c===(st('pc')&&A[s].includes(st('pc'))?st('pc'):A[s][0])}">${c}</button>`).join('')}</div>`}
   if(keep)e.scrollTop=top;const o=$('[aria-current=true],.kk [aria-pressed=true]',e),k=$('.kk [aria-pressed=true]',e)||o;if(k){const a=k.getBoundingClientRect(),b=e.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)e.scrollTop+=a.top-b.top-b.height/2}}
 /* 내 노트 */
 function home(){act([]);pgn('내 노트',0);const nb=(a,l,k,t,n)=>`<button data-${a}="${l}"><span class="cv" style="--k:${k}"><b>N${l}</b></span>${t}<small>${n}</small></button>`;
-  main.innerHTML=`<div class="lib"><h2>읽고 쓰기</h2><div class="nb">${LV.map(l=>{const a=D.texts.filter(t=>t.l===l);return nb('hr',l,'#234f8c','글 '+a.length+'편',`써 본 글 ${a.filter(t=>st('rd-'+t.id)).length}`)}).join('')}</div><h2>장문</h2><div class="nb">${LV.map(l=>{const a=D.long.filter(t=>t.l===l);return nb('hg',l,'#33475f','장문 '+a.length+'편',`써 본 글 ${a.filter(t=>st('ld-'+t.id)).length}`)}).join('')}</div><h2>단어 테스트</h2><div class="nb">${LV.map(l=>nb('ht',l,'#191e27','시험지 '+D.words[l].length+'장',`끝낸 장 ${D.words[l].filter((_,i)=>st(`td-${l}${i}-${tm()}`)).length}`)).join('')}</div><h2>한자 연습</h2><div class="nb">${LV.map(l=>nb('kl',l,'#5b7fae','한자 '+[...D.kl[l]].length+'자','')).join('')}</div><h2>한자장</h2><div class="nb">${LV.map(l=>nb('hb',l,'#7b8797','한자 모아 보기','')).join('')}</div></div>`}
+  main.innerHTML=`<div class="lib"><h2>장문</h2><div class="nb">${LV.map(l=>{const a=D.long.filter(t=>t.l===l);return nb('hg',l,'#234f8c','장문 '+a.length+'편',`써 본 글 ${a.filter(t=>st('ld-'+t.id)).length}`)}).join('')}</div><h2>단어 테스트</h2><div class="nb">${LV.map(l=>nb('ht',l,'#191e27','시험지 '+D.words[l].length+'장',`끝낸 장 ${D.words[l].filter((_,i)=>st(`td-${l}${i}-${tm()}`)).length}`)).join('')}</div><h2>한자 연습</h2><div class="nb">${LV.map(l=>nb('kl',l,'#5b7fae','한자 '+[...D.kl[l]].length+'자','')).join('')}</div><h2>한자장</h2><div class="nb">${LV.map(l=>nb('hb',l,'#7b8797','한자 모아 보기','')).join('')}</div></div>`}
 function show(s,keep){const nw=s!==scr;if(nw)zoomOff();if(nw||s==='long'){shown.clear();all=ko=false}if(sheet){sheet.close();sheet=null}scr=s;if(!keep)ss('scr',s);$$('#tabs [data-n]').forEach(b=>b.dataset.n===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  slv=s==='test'?tl():s==='long'?curL().l:cur().l;$('#bar').hidden=s==='home'||s==='book';$('#tabs').hidden=s==='home';$('#top [data-n=home]').hidden=s==='home';for(const a of['side','undo','redo'])$(`[data-a=${a}]`).hidden=s==='home'||s==='book';$('[data-a=plus]').hidden=s!=='write';armed(false);
-  ({read,long,test,book,write,home})[s](nw);side(!nw);hist();main.scrollTop=main.scrollLeft=0}
+  slv=s==='test'?tl():curL().l;$('#bar').hidden=s==='home'||s==='book';$('#tabs').hidden=s==='home';$('#top [data-n=home]').hidden=s==='home';for(const a of['side','undo','redo'])$(`[data-a=${a}]`).hidden=s==='home'||s==='book';$('[data-a=plus]').hidden=s!=='write';armed(false);
+  ({long,test,book,write,home})[s](nw);side(!nw);hist();main.scrollTop=main.scrollLeft=0}
 let at=0;function armed(on){clearTimeout(at);const b=$('[data-a=clear]');b.dataset.on=on?'1':'';b._i=b._i||b.innerHTML;b.innerHTML=on?'한 번 더 누르기':b._i;if(on)at=setTimeout(()=>armed(false),3000)}
 function settings(){const r=(k,t,d,on)=>`<div class="row" style="border-top:1px solid #e5e9ef;padding:14px 0;flex-wrap:nowrap"><div class="sp"><b>${t}</b><br><span style="font-size:14px;color:var(--sub)">${d}</span></div><button class="b" data-s="${k}" aria-pressed="${on}">${on?'켜짐':'꺼짐'}</button></div>`;
   dlg.innerHTML=`<div class="row" style="margin-bottom:14px"><h2>설정</h2><span class="sp"></span><button class="b" data-a="x">닫기</button></div>${r('hn_finger','손가락으로도 쓰기','꺼 두면 Apple Pencil로 쓸 때 손바닥이나 손가락 자국이 남지 않아요. Apple Pencil을 쓰기 전에는 꺼져 있어도 손가락으로 쓸 수 있어요.',finger)}${r('hn_scrub','문질러서 지우기','펜으로 글씨 위를 여러 번 빠르게 오가며 문지르면 지워져요. 잘못 지웠으면 되돌리기를 누르세요.',rub1)}<div style="border-top:1px solid #e5e9ef;padding:14px 0"><b>펜과 지우개 바꾸기</b><br><span style="font-size:14px;color:var(--sub)">Apple Pencil로 쓰는 동안 손가락으로 종이를 두 번 톡톡 치면 펜과 지우개가 서로 바뀌어요.</span></div>${r('hn_swap','목록을 오른쪽에 두기','왼손으로 쓸 때 목록이 손에 가리지 않아요.',LS.get('hn_swap')==='1')}<div class="row" style="border-top:1px solid #e5e9ef;padding:14px 0"><div class="sp" style="min-width:240px"><b>필기 백업</b><br><span style="font-size:14px;color:var(--sub)">글씨는 이 기기에만 저장돼요. 백업 파일을 만들어 두면 다른 기기에서 불러오거나, 기록이 지워졌을 때 되살릴 수 있어요.</span></div><button class="b" data-a="bk">백업 만들기</button><button class="b" data-a="rs">백업 불러오기</button><input type="file" id="rf" accept=".json,application/json" hidden></div><p style="border-top:1px solid #e5e9ef;padding-top:14px;font-size:13px;color:var(--sub)">JLPT는 한자와 단어 목록을 공식으로 공개하지 않아서, 단계는 널리 쓰이는 비공식 목록을 참고해 나눴어요.</p>`;if(!dlg.open)dlg.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===dlg)dlg.close();return}const d=b.dataset;
   if(d.n)return show(d.n);
-  if(d.t)return near(),go(d.t);if(d.ll){slv=+d.ll;return side()}
+  if(d.ll){slv=+d.ll;return side()}
   if(d.col){col=+d.col;tool='pen';LS.set('hn_col',d.col);return mode()}if(d.wd){pw=+d.wd;LS.set('hn_w',d.wd);return mode()}
   if(d.lt)return near(),goL(d.lt);
   if(d.hg)return curL().l===+d.hg?show('long'):goL(D.long.find(t=>t.l===+d.hg).id);
   if(d.hb){ss('bl',d.hb);return show('book')}
   if(d.kl){ss('ps','l');ss('bl',d.kl);return show('write')}
-  if(d.hr){const a=D.texts.filter(t=>t.l===+d.hr);return cur().l===+d.hr?show('read'):go((a.find(t=>!st('rf-'+t.id))||a[0]).id)}
   if(d.ht&&(+d.ht===tl()&&ts()!=='w'))return show('test');if(d.ht)d.tl=d.ht;
   if(d.sh){const[a,n]=d.sh.split('-');near();ss('tl',a);ss('ts',n);return show('test')}
   if(d.s){const on=d.s==='hn_scrub'?!rub1:LS.get(d.s)!=='1';LS.set(d.s,on?'1':'0');if(d.s==='hn_scrub')rub1=on;if(d.s==='hn_finger')finger=on;mode();return settings()}
-  if(d.w&&(scr==='read'||scr==='long')){shown.has(d.w)?shown.delete(d.w):shown.add(d.w);if(all){all=false;$$('button[data-w]').forEach(x=>shown.add(x.dataset.w));shown.delete(d.w);ract()}return rub()}
+  if(d.w&&scr==='long'){shown.has(d.w)?shown.delete(d.w):shown.add(d.w);if(all){all=false;$$('button[data-w]').forEach(x=>shown.add(x.dataset.w));shown.delete(d.w);ract()}return rub()}
   if(d.q)return flip(+d.q);
   if(d.tl){if(+d.tl!==tl()||ts()==='w'){ss('tl',d.tl);const i=D.words[d.tl].findIndex((_,i)=>!st(`td-${d.tl}${i}-${tm()}`));ss('ts',Math.max(0,i))}return show('test')}
   if(d.ts){ss('ts',d.ts);near();QS.key='';return show('test')}
@@ -512,12 +499,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
     case'undo':return sheet&&sheet.back();
     case'clear':if(!sheet)return;if(!b.dataset.on)return armed(true);armed(false);sheet.clear();if(scr==='test'){const M=mk();for(const k in M.v)put(M,k,'');marks()}return;
     case'set':return settings();case'x':return dlg.close();case'bk':return backup();case'rs':return $('#rf').click();
-    case'ans':all=!all;if(all&&scr==='read'&&st('rd-'+cur().id))ss('rf-'+cur().id,1);shown.clear();return keepTop(()=>{ract();rub()});
+    case'ans':all=!all;shown.clear();return keepTop(()=>{ract();rub()});
     case'ko':ko=!ko;b.textContent=ko?'뜻 가리기':'뜻 보기';rub();return sheet.layout();
     case'lprev':return goL(D.long[D.long.indexOf(curL())-1].id);
     case'lnext':{const a=curL(),b=D.long[D.long.indexOf(a)+1];if(b.l!==a.l)toast(`N${a.l} 장문을 끝까지 봤어요. 이제 N${b.l}${b.l>1?'예요':'이에요'}.`);return goL(b.id)}
-    case'rprev':return go(D.texts[D.texts.indexOf(cur())-1].id);
-    case'next':{const a=cur(),b=D.texts[D.texts.indexOf(a)+1];if(b.l!==a.l)toast(`N${a.l} 글을 끝까지 봤어요. 이제 N${b.l}${b.l>1?'예요':'이에요'}.`);return go(b.id)}
     case'tnext':return tnext();case'tprev':return tprev();case'knext':return knext();case'kprev':return knext(-1);case'plus':{const h=cc.codePointAt(0).toString(16),n=+st('np-'+h,'1');ss('np-'+h,n+1);ss('pp-'+h,n);return show('write')}case'redo':return sheet&&sheet.back(sheet.re,sheet.undo);
     case'side':sopen=!sopen;LS.set('hn_side',sopen?'1':'0');return side();
     case'grade':return grade()}
@@ -551,16 +536,16 @@ $('#pgn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 function keepTop(f){const t=main.scrollTop;f();main.scrollTop=t}
 let touched=false;addEventListener('pointerdown',()=>touched=true,{once:true,capture:true});
 let moved=false;
-function resume(){if(moved)return;let i=D.texts.indexOf(cur()),j=i;while(j<D.texts.length-1&&st('rf-'+D.texts[j].id))j++;if(j!==i){moved=true;ss('text',D.texts[j].id)}
-  if(ts()!=='w'){let l=tl(),n=+ts();const a=l+'-'+n;while(st(`td-${l}${n}-${tm()}`)){if(n+1<D.words[l].length)n++;else if(l>1){l--;n=0}else break}if(l+'-'+n!==a){moved=true;ss('tl',l);ss('ts',n)}}}
-S.on=()=>{if(D&&!touched){resume();if(moved)show(st('scr','read'),true)}};
-S.cbs.push(()=>{if(D&&!touched){if(S.read)resume();show(st('scr','read'),true)}});
+const scr0=()=>{const s=st('scr','long');return['long','test','book','write','home'].includes(s)?s:'long'};
+function resume(){if(moved)return;if(ts()!=='w'){let l=tl(),n=+ts();const a=l+'-'+n;while(st(`td-${l}${n}-${tm()}`)){if(n+1<D.words[l].length)n++;else if(l>1){l--;n=0}else break}if(l+'-'+n!==a){moved=true;ss('tl',l);ss('ts',n)}}}
+S.on=()=>{if(D&&!touched){resume();if(moved)show(scr0(),true)}};
+S.cbs.push(()=>{if(D&&!touched){if(S.read)resume();show(scr0(),true)}});
 for(const d of RS)d.cbs.push(()=>{if(D&&scr==='test'){if(ts()==='w'&&!(sheet&&sheet.live)&&!touched)show('test',true);else wn()}});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 async function start(){main.innerHTML='<p class="empty">노트를 펴고 있어요.</p>';
   try{const r=await fetch('data.json');if(!r.ok)throw 0;D=await r.json()}catch(e){main.innerHTML='<p class="empty">글을 불러오지 못했어요. <button class="b" id="re">다시 불러오기</button></p>';$('#re').onclick=start;return}
   for(const l of LV){for(const c of D.kl[l])KL[c]=l;for(const s of D.words[l])for(const w of s){WM[w[1]]=w;for(const c of new Set(w[1].match(kj)))(byK[c]=byK[c]||[]).push(w)}}
-  mode();stat();if(S.read||dbState==='none')resume();const s=st('scr','read');show(['read','long','test','book','write','home'].includes(s)?s:'read',true);
+  mode();stat();if(S.read||dbState==='none')resume();show(scr0(),true);
   addEventListener('resize',()=>{if(innerWidth<=1000&&sopen){sopen=false;side()}});
   document.fonts&&document.fonts.ready.then(()=>sheet&&sheet.layout())}
 start();
