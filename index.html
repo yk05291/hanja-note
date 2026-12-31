@@ -116,6 +116,13 @@ h1,p,dl,dd,ol{margin:0}
 .lg .rb{position:absolute;left:50%;bottom:100%;margin-bottom:-4px;transform:translateX(-50%);line-height:1.2;color:var(--red)}
 .lg .z{display:block;height:26px;border:1px solid var(--cell);border-radius:3px}
 .lg .ko{font-size:15px;color:var(--sub);line-height:1.5;margin:-12px 0 22px}
+.lg p[lang]{font-size:37px;margin:0 0 20px}
+.lg .k{display:inline-block;padding-bottom:20px}
+.lg .k i{display:block;height:34px}
+.lg .u{padding:0 0 20px}
+.lg .z{height:32px;border:0;border-bottom:1.5px dashed #8b99ae;border-radius:0;margin:0 1px 2px}
+.lg .rb{bottom:auto;top:100%;margin:-3px 0 0}
+.lg .ko{margin:-8px 0 20px}
 /* list */
 #dlg{border:0;border-radius:14px;box-shadow:0 12px 40px rgba(25,30,39,.28);padding:22px;width:min(760px,94vw);max-height:88%;background:#fff;color:inherit;overflow:auto}
 #dlg::backdrop{background:rgba(25,30,39,.45)}
@@ -380,12 +387,13 @@ const curL=()=>D.long.find(t=>t.id===st('lt','51'))||D.long[0];
 function long(){
   const t=curL(),i=D.long.indexOf(t),same=D.long.filter(x=>x.l===t.l);
   ract();pgn(`N${t.l} ${esc(t.t)}<small>${same.indexOf(t)+1} / ${same.length}</small>`,'이전 장문','lprev',i>0,'다음 장문','lnext',i<D.long.length-1);
-  let cnt=0;const para=(s,n)=>{const a=parts(s);let h='';for(let m=0;m<a.length;m++){const x=a[m];if(typeof x==='string'){h+=esc(x);continue}
-      let pre='';if(h.endsWith('「')){pre='「';h=h.slice(0,-1)}
-      let post='';if(typeof a[m+1]==='string'){post=a[m+1].match(/^[ぁ-ん]?[、。」]*/)[0];a[m+1]=a[m+1].slice(post.length)}
-      const w=x[0].length*34;cnt++;
-      h+=`<span class="g">${pre}<span class="u" style="width:${w+2}px"><button data-w="${n}-${m}" aria-pressed="false">${esc(x[0])}<span class="rb" style="font-size:${Math.max(10,Math.min(14,(w+14)/x[1].length)).toFixed(1)}px" hidden>${esc(x[1])}</span></button><span class="z" data-k="${n}-${m}" data-w="${w}" role="img" aria-label="${esc(x[0])} 요미가나 칸"></span></span>${esc(post)}</span>`}
-    return`<p lang="ja">${h}</p><p class="ko" hidden>${esc(t.k[n])}</p>`};
+  /* 한자는 쓰는 자리가 위, 정답이 아래. 가나는 한 글자씩 같은 높이로 세운다 */
+  let cnt=0;const K=c=>`<span class="k"><i></i>${esc(c)}</span>`;
+  const para=(s,n)=>{const G=[];let pre='';
+    parts(s).forEach((x,m)=>{if(typeof x==='string'){for(const c of x){if(c==='「')pre=K(c);else if(/[、。」ー]/.test(c)&&G.length)G[G.length-1]+=K(c);else{G.push(pre+K(c));pre=''}}return}
+      const w=x[0].length*37;cnt++;
+      G.push(pre+`<span class="u" style="width:${w+2}px"><span class="z" data-k="${n}-${m}" data-w="${w}" role="img" aria-label="${esc(x[0])} 요미가나 칸"></span><button data-w="${n}-${m}" aria-pressed="false">${esc(x[0])}<span class="rb" style="font-size:${Math.max(10,Math.min(14,(w+14)/x[1].length)).toFixed(1)}px" hidden>${esc(x[1])}</span></button></span>`);pre=''});
+    return`<p lang="ja">${G.map(g=>`<span class="g">${g}</span>`).join('')}</p><p class="ko" hidden>${esc(t.k[n])}</p>`};
   const body=t.s.map(para).join('');
   main.innerHTML=`<div class="paper"><div class="lg"><header><span>N${t.l}</span><b>${esc(t.t)}</b><span>요미가나 칸 ${cnt}개</span></header><div class="sheet">${body}</div></div></div>`;
   const d=doc('l-'+t.id);sheet=new Sheet($('.sheet'),()=>d,{thin:.55,wrote:()=>ss('ld-'+t.id,1)});rub()}
@@ -474,7 +482,7 @@ function show(s,keep){const nw=s!==scr;if(nw)zoomOff();if(nw||s==='long'){shown.
   ({read,long,test,book,write,home})[s](nw);side(!nw);hist();main.scrollTop=main.scrollLeft=0}
 let at=0;function armed(on){clearTimeout(at);const b=$('[data-a=clear]');b.dataset.on=on?'1':'';b._i=b._i||b.innerHTML;b.innerHTML=on?'한 번 더 누르기':b._i;if(on)at=setTimeout(()=>armed(false),3000)}
 function settings(){const r=(k,t,d,on)=>`<div class="row" style="border-top:1px solid #e5e9ef;padding:14px 0;flex-wrap:nowrap"><div class="sp"><b>${t}</b><br><span style="font-size:14px;color:var(--sub)">${d}</span></div><button class="b" data-s="${k}" aria-pressed="${on}">${on?'켜짐':'꺼짐'}</button></div>`;
-  dlg.innerHTML=`<div class="row" style="margin-bottom:14px"><h2>설정</h2><span class="sp"></span><button class="b" data-a="x">닫기</button></div>${r('hn_finger','손가락으로도 쓰기','꺼 두면 Apple Pencil로 쓸 때 손바닥이나 손가락 자국이 남지 않아요. Apple Pencil을 쓰기 전에는 꺼져 있어도 손가락으로 쓸 수 있어요.',finger)}${r('hn_scrub','문질러서 지우기','펜으로 글씨 위를 여러 번 빠르게 오가며 문지르면 지워져요. 잘못 지웠으면 되돌리기를 누르세요.',rub1)}${r('hn_swap','목록을 오른쪽에 두기','왼손으로 쓸 때 목록이 손에 가리지 않아요.',LS.get('hn_swap')==='1')}<div class="row" style="border-top:1px solid #e5e9ef;padding:14px 0"><div class="sp" style="min-width:240px"><b>필기 백업</b><br><span style="font-size:14px;color:var(--sub)">글씨는 이 기기에만 저장돼요. 백업 파일을 만들어 두면 다른 기기에서 불러오거나, 기록이 지워졌을 때 되살릴 수 있어요.</span></div><button class="b" data-a="bk">백업 만들기</button><button class="b" data-a="rs">백업 불러오기</button><input type="file" id="rf" accept=".json,application/json" hidden></div><p style="border-top:1px solid #e5e9ef;padding-top:14px;font-size:13px;color:var(--sub)">JLPT는 한자와 단어 목록을 공식으로 공개하지 않아서, 단계는 널리 쓰이는 비공식 목록을 참고해 나눴어요.</p>`;if(!dlg.open)dlg.showModal()}
+  dlg.innerHTML=`<div class="row" style="margin-bottom:14px"><h2>설정</h2><span class="sp"></span><button class="b" data-a="x">닫기</button></div>${r('hn_finger','손가락으로도 쓰기','꺼 두면 Apple Pencil로 쓸 때 손바닥이나 손가락 자국이 남지 않아요. Apple Pencil을 쓰기 전에는 꺼져 있어도 손가락으로 쓸 수 있어요.',finger)}${r('hn_scrub','문질러서 지우기','펜으로 글씨 위를 여러 번 빠르게 오가며 문지르면 지워져요. 잘못 지웠으면 되돌리기를 누르세요.',rub1)}<div style="border-top:1px solid #e5e9ef;padding:14px 0"><b>펜과 지우개 바꾸기</b><br><span style="font-size:14px;color:var(--sub)">Apple Pencil로 쓰는 동안 손가락으로 종이를 두 번 톡톡 치면 펜과 지우개가 서로 바뀌어요.</span></div>${r('hn_swap','목록을 오른쪽에 두기','왼손으로 쓸 때 목록이 손에 가리지 않아요.',LS.get('hn_swap')==='1')}<div class="row" style="border-top:1px solid #e5e9ef;padding:14px 0"><div class="sp" style="min-width:240px"><b>필기 백업</b><br><span style="font-size:14px;color:var(--sub)">글씨는 이 기기에만 저장돼요. 백업 파일을 만들어 두면 다른 기기에서 불러오거나, 기록이 지워졌을 때 되살릴 수 있어요.</span></div><button class="b" data-a="bk">백업 만들기</button><button class="b" data-a="rs">백업 불러오기</button><input type="file" id="rf" accept=".json,application/json" hidden></div><p style="border-top:1px solid #e5e9ef;padding-top:14px;font-size:13px;color:var(--sub)">JLPT는 한자와 단어 목록을 공식으로 공개하지 않아서, 단계는 널리 쓰이는 비공식 목록을 참고해 나눴어요.</p>`;if(!dlg.open)dlg.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===dlg)dlg.close();return}const d=b.dataset;
   if(d.n)return show(d.n);
   if(d.t)return near(),go(d.t);if(d.ll){slv=+d.ll;return side()}
@@ -528,6 +536,12 @@ main.addEventListener('touchmove',e=>{if(!pz)return;if(e.cancelable)e.preventDef
 for(const n of['touchend','touchcancel'])main.addEventListener(n,e=>{if(pz&&e.touches.length<2){if(pz.m)zoomAt(pz.z*pz.m[2]/pz.d,pz.f[0],pz.f[1],pz.m[0],pz.m[1]);pz=null;zoomEnd()}});
 let wt=0;main.addEventListener('wheel',e=>{if(!e.ctrlKey||scr==='book'||!$('.paper',main))return;e.preventDefault();if(sheet&&sheet.live)return;const f=spot(e.clientX,e.clientY);zoomAt(Z*Math.exp(-Math.max(-50,Math.min(50,e.deltaY))/100),f[0],f[1],e.clientX,e.clientY);clearTimeout(wt);wt=setTimeout(zoomEnd,150)},{passive:false});
 $('#zm').onclick=()=>{const b=main.getBoundingClientRect(),f=spot(b.left,b.top);zoomAt(1,f[0],f[1],b.left,b.top);zoomEnd()};
+/* 펜슬을 쓰는 동안 손가락으로 종이를 두 번 톡톡 치면 펜과 지우개가 바뀐다 */
+let t1=null,tp=null,pt=0;
+main.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')pt=Date.now()},true);main.addEventListener('pointermove',e=>{if(e.pointerType==='pen'&&e.buttons)pt=Date.now()},true);
+main.addEventListener('touchstart',e=>{const t=e.touches[0];t1=e.touches.length===1&&t.touchType!=='stylus'&&penSeen&&!finger&&sheet&&!sheet.live&&!e.target.closest('button')&&Date.now()-pt>400?[t.clientX,t.clientY,Date.now()]:null;if(!t1)tp=null},{passive:true});
+main.addEventListener('touchend',e=>{if(!t1)return;const t=e.changedTouches[0],n=Date.now(),ok=n-t1[2]<250&&Math.hypot(t.clientX-t1[0],t.clientY-t1[1])<12;t1=null;if(!ok||e.touches.length){tp=null;return}
+  if(tp&&n-tp[2]<400&&Math.hypot(t.clientX-tp[0],t.clientY-tp[1])<45){tp=null;tool=tool==='pen'?'era':'pen';mode();toast(tool==='pen'?'펜':'지우개')}else tp=[t.clientX,t.clientY,n]},{passive:true});
 /* 손가락으로 옆으로 밀면 쪽이 넘어간다 */
 let sw=null;
 main.addEventListener('touchstart',e=>{const t=e.touches[0];sw=Z===1&&e.touches.length===1&&t.touchType!=='stylus'&&!(sheet&&sheet.live)&&(!e.target.closest('.z')||penSeen&&!finger)?[t.clientX,t.clientY,Date.now()]:null},{passive:true});
